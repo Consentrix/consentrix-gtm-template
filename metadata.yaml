@@ -1,6 +1,12 @@
 homepage: "https://consentrix.org"
-documentation: "https://consentrix.org/docs/gtm-consent-mode"
+documentation: "https://consentrix.org/docs/gtm-consent-mode-template-installation/"
 versions:
+  - sha: b058decab1f4bf97104c77003946a5efc7cbeeed
+    changeNotes: >-
+      v2.2: Added Regional Consent Defaults (SIMPLE_TABLE with ISO 3166-1/3166-2
+      codes), optional governed Consentrix SDK script injection (injectScript),
+      optional IAB TCF 2.4 (gtag_enable_tcf_support, off by default), and
+      optional Microsoft UET & Clarity Consent Mode signals.
   - sha: e4aed847cd8909d242058cdee026252d4b4da7ab
     changeNotes: >-
       v2.1: Google CMP developer ID (developer_id.GdMTFjYz) set on every execution
