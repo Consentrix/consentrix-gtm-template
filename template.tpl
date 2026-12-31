@@ -1143,7 +1143,7 @@ scenarios:
       wait_for_update: 500,
     });
     assertApi('gtmOnSuccess').wasCalled();
-- name: Sets gtag_enable_tcf_support only when IAB TCF 2.4 support is enabled
+- name: Sets gtag_enable_tcf_support only when IAB TCF support is enabled
   code: |-
     mock('getCookieValues', () => []);
     runCode({command: 'default', waitForUpdate: 500, enableTcfSupport: true});
