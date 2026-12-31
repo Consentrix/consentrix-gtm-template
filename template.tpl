@@ -255,31 +255,6 @@ ___TEMPLATE_PARAMETERS___
           }
         ],
         "help": "Found in Consentrix under Domain Settings -> Install & Setup."
-      },
-      {
-        "type": "SELECT",
-        "name": "sdkHost",
-        "displayName": "Consentrix API Host",
-        "macrosInSelect": false,
-        "selectItems": [
-          {
-            "value": "https://api.consentrix.org",
-            "displayValue": "Production (api.consentrix.org)"
-          },
-          {
-            "value": "https://staging-api.consentrix.org",
-            "displayValue": "Staging (staging-api.consentrix.org)"
-          }
-        ],
-        "simpleValueType": true,
-        "defaultValue": "https://api.consentrix.org",
-        "enablingConditions": [
-          {
-            "paramName": "injectSdk",
-            "paramValue": true,
-            "type": "EQUALS"
-          }
-        ]
       }
     ],
     "enablingConditions": [
@@ -510,10 +485,7 @@ if (data.command === 'default') {
   }
 
   if (data.injectSdk === true && data.licenseKey) {
-    const host = data.sdkHost === 'https://staging-api.consentrix.org'
-      ? 'https://staging-api.consentrix.org'
-      : 'https://api.consentrix.org';
-    const sdkUrl = host + '/s/' + encodeUriComponent(('' + data.licenseKey).trim()) + '.js';
+    const sdkUrl = 'https://api.consentrix.org/s/' + encodeUriComponent(('' + data.licenseKey).trim()) + '.js';
     if (queryPermission('inject_script', sdkUrl)) {
       injectScript(sdkUrl, data.gtmOnSuccess, data.gtmOnFailure);
       return;
@@ -1079,10 +1051,6 @@ ___WEB_PERMISSIONS___
               {
                 "type": 1,
                 "string": "https://api.consentrix.org/s/*"
-              },
-              {
-                "type": 1,
-                "string": "https://staging-api.consentrix.org/s/*"
               }
             ]
           }
@@ -1159,7 +1127,6 @@ scenarios:
       waitForUpdate: 500,
       injectSdk: true,
       licenseKey: 'lic_test_123',
-      sdkHost: 'https://api.consentrix.org',
     });
     assertApi('injectScript').wasCalled();
     assertApi('gtmOnSuccess').wasCalled();

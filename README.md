@@ -46,4 +46,4 @@ Import `template.tpl` through **Templates → Tag Templates → New → Import**
 | Read data layer | `consentrix_analytics`, `consentrix_marketing`, `consentrix_functional`, `consentrix_personalization`. |
 | Write data layer / Globals | `dataLayer`, `gtag_enable_tcf_support`, `uetq`, `clarity` (used only when the corresponding optional toggle is enabled). |
 | Read cookies | `consentrix_categories` first-party cookie only. |
-| Inject scripts | `https://api.consentrix.org/api/v1/sdk/*` and `https://staging-api.consentrix.org/api/v1/sdk/*` (used only when **Load Consentrix SDK** is enabled). |
+| Inject scripts | `https://api.consentrix.org/s/*` (used only when **Load Consentrix SDK** is enabled). |
