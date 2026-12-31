@@ -1,7 +1,7 @@
 homepage: "https://consentrix.org"
 documentation: "https://consentrix.org/docs/gtm-consent-mode-template-installation/"
 versions:
-  - sha: 12ae9b87d06ba2a1216960b86a0cb8ff1eda1acc
+  - sha: ba418b06a7160b976cda664c1b54b27959b820dc
     changeNotes: >-
       v2.2: Added Regional Consent Defaults (SIMPLE_TABLE with ISO 3166-1/3166-2
       codes), optional governed Consentrix SDK script injection (injectScript),
